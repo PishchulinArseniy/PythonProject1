@@ -1,3 +1,4 @@
+#camera
 import arcade
 
 class Camera:
@@ -18,8 +19,7 @@ class Camera:
             camera_center_y= world_height - self.height/2
         if camera_center_y < self.height/2:
             camera_center_y = self.height/2
-        # Плавное перемещение камеры (lerp для сглаживания)
-        self.camera.position = arcade.math.lerp_2d(self.camera.position,(camera_center_x, camera_center_x),0.1)
+        self.camera.position = arcade.math.lerp_2d(self.camera.position,(camera_center_x, camera_center_y),0.1)
 
 
     def use(self):
