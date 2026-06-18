@@ -7,7 +7,6 @@ class Player():
     def __init__(self,sprite_center_x,
                  sprite_center_y,
                  health,
-                 scale_sprite,
                  shoot_cooldown):
         self.sprite = arcade.Sprite()
         self.sprite.texture = arcade.make_circle_texture(20, arcade.color.GREEN)
@@ -63,8 +62,8 @@ class Player():
                                   nd_y,
                                   True,
                                   constant.SPEED_BULLET_PLAYER,
-                                  constant.TIME_LIFE_BULLET_PLAYER,
-                                  constant.PLAYER_DAMAGE)
+                                  constant.PLAYER_DAMAGE,
+                                  constant.COLOR_BULLET_PLAYER)
             self.time_since_shot = 0
             self.bullets.append(new_bullet)
             self.bullets_sprite_list.append(new_bullet.sprite)
@@ -100,19 +99,11 @@ class Player():
                 self.bullets.remove(bullet)
 
 
-    # def check_player_collisions_bullet(self,bullet,player):
-    #     if bullet.check_enemy_collisions_bullet(bullet.sprite,player.sprite):
-    #         player.take_damage_bullet(self,constant.ENEMY_DAMAGE)
-
-
     def update(self,movement_speed,delta_time=1/60):
         self.time_since_shot +=delta_time
 
         for bullet in self.bullets[:]:
             bullet.update(delta_time)
-            if bullet.age >= bullet.time_life_bullet:
-                self.bullets_sprite_list.remove(bullet.sprite)
-                self.bullets.remove(bullet)
 
         self.sprite.change_x = 0
         self.sprite.change_y = 0

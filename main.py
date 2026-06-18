@@ -19,7 +19,6 @@ class MyGame(arcade.Window):
             self.player= p.Player(constant.PLAYER_APPEARANCE_X,
                                   constant.PLAYER_APPEARANCE_Y,
                                   constant.PLAYER_HEALTH,
-                                  constant.SCALE_SPRITE_PLAYER,
                                   constant.SHOOT_COOLDOWN_PLAYER)
 
             self.tile_map = arcade.load_tilemap("C:\PythonProject\map\карта1.tmj", 1)
@@ -65,34 +64,30 @@ class MyGame(arcade.Window):
         self.player.on_mouse_press(world_x, world_y, button, modifiers)
 
 
-
-    def update(self,delta_time):
-        self.player.update(constant.MOVEMENT_SPEED_PLAYER)
-
-        for enemy in self.enemies:
-            enemy.update(constant.DELTA_TIME, self.player.sprite, self.scene["walls"])
+    def update(self, delta_time):
+        self.player.update(constant.MOVEMENT_SPEED_PLAYER, delta_time)
 
         for enemy in self.enemies:
-            for bullet in enemy.bullets:
-                if arcade.check_for_collision(bullet.sprite, self.player.sprite):
-                    if bullet.sprite.visible:
-                        if arcade.check_for_collision(bullet.sprite, self.player.sprite):
-                            self.player.take_damage_player(bullet.damage)
-                            bullet.sprite.kill()
-                            enemy.bullets.remove(bullet)
-                            if bullet.sprite in enemy.bullets_sprite_list:
-                                enemy.bullets_sprite_list.remove(bullet.sprite)
+            enemy.update(delta_time, self.player.sprite, self.scene["walls"])
+
+        for enemy in self.enemies:
+            for bullet in enemy.bullets[:]:
+                if bullet.sprite.visible:  # Только видимые пули
+                    if arcade.check_for_collision(bullet.sprite, self.player.sprite):
+                        self.player.take_damage_player(bullet.damage)
+                        bullet.sprite.kill()
+                        enemy.bullets.remove(bullet)
+                        if bullet.sprite in enemy.bullets_sprite_list:
+                            enemy.bullets_sprite_list.remove(bullet.sprite)
 
         self.player.check_bullet_collisions_walls(self.scene["walls"])
         self.player.check_bullet_collisions_enemies(self.enemies, self.enemies_sprite_list)
-
 
         self.player_physics_engine.update()
         for physics in self.enemy_physics_engines:
             physics.update()
 
         self.camera.scroll_to_player(self.player.sprite, constant.WORLD_WIDTH, constant.WORLD_HEIGHT)
-
 
     def on_draw(self) :
         self.clear()

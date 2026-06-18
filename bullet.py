@@ -9,22 +9,24 @@ class Bullet():
                  end_y,
                  visible,
                  speed,
-                 time_life_bullet,
-                 damage):
+                 damage,
+                 color):
         self.sprite = arcade.Sprite()
         self.sprite.center_x = start_x
         self.sprite.center_y = start_y
-
+        self.color = color
+        if color == 1:
+            self.sprite.texture = arcade.make_circle_texture(8, arcade.color.GREEN)
+        else:
+            self.sprite.texture = arcade.make_circle_texture(8, arcade.color.RED)
         if visible:
-            self.sprite.texture = arcade.make_circle_texture(8, arcade.color.YELLOW)
             self.sprite.visible = True
         else:
-            self.sprite.texture = arcade.make_circle_texture(4, arcade.color.BLACK)
             self.sprite.visible = False
 
         self.damage = damage
+        self.color = color
         self.speed = speed
-        self.time_life_bullet = time_life_bullet
         self.age = 0
 
         dx = end_x - start_x
